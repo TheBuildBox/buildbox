@@ -56,7 +56,7 @@ These are the supported options:
 [ -l | --lang (c|latex) ]                    - compilation language (default: ${DEFAULT_LANG})
 [ -r | --registry (quay.io|... ]             - container registry (default: ${DEFAULT_REGISTRY})
 [ -c | --container-cmd (podman|docker) ]     - default: ${DEFAULT_CONTAINER_CMD} (auto-detected)
-[ -o | --os (fedora|debian|ubuntu|rocky|suse) ]         - linux distro (default: ${DEFAULT_OS})
+[ -o | --os (fedora|debian|ubuntu|rocky|suse|arch) ]         - linux distro (default: ${DEFAULT_OS})
 [ -n | --registry-namespace (...) ]          - default: ${DEFAULT_NAMESPACE}
 [ -s  | --build-script (command|path) ]              - command or local script (in the CWD)  for building the project.
 [ -d | --deps (pkg,pkg,pkg,...) ]            - additional packages to install (comma-separated)
@@ -258,6 +258,9 @@ debian|ubuntu)
     ;;
 suse)
     PKG_CMD="zypper install -y"
+    ;;
+arch)
+    PKG_CMD="pacman -S --noconfirm --needed."
     ;;
 esac
 
