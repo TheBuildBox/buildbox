@@ -28,7 +28,7 @@ include cli/Makefile
 #Options:
 define HELPTEXT_OPTIONS
 	IMAGE_TAG			tag to use for the image (default: latest)
-	IMAGE_OS			base OS for the image(fedora|suse|debian|ubuntu) (default: fedora
+	IMAGE_OS			base OS for the image(fedora|suse|debian|ubuntu|rocky|arch) (default: fedora)
 	IMAGE_LANG			programming language to create image for (c|latex) (default: c)
 	CONTAINER_CMD			container command (podman|docker) (default: auto-detected)
 	IMAGE_REGISTRY			container registry to use (default: quay.io)
@@ -99,5 +99,3 @@ help: ## Show usage info  for the Makefile targets.
 	@grep --no-filename -E '^[a-zA-Z0-9_%-. ]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'
 	@echo "Options:"
 	@echo "$$HELPTEXT_OPTIONS"
-
-

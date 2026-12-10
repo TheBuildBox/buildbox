@@ -26,7 +26,7 @@ jobs:
   ImageBuild:
     strategy:
       matrix:
-        os: [fedora, suse, debian, ubuntu, rocky]
+        os: [fedora, suse, debian, ubuntu, rocky, arch]
         lang: [c,latex]
     runs-on: ubuntu-latest
     steps:

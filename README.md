@@ -28,6 +28,7 @@ It is however of course also possible to use the images interactively.
 * Ubuntu Linux
 * openSUSE Linux
 * Rocky Linux
+* Arch Linux
 
 ### Existing Language variants/installed tools
 
@@ -165,6 +166,5 @@ The following command requires sudo privileges and will install the builbo execu
 
 ```console
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/TheBuildBox/install/HEAD/install.sh)"
-
 
 
