@@ -21,7 +21,14 @@ CONTAINER_CMD=$(shell docker version >/dev/null 2>&1 && echo docker)
 endif
 endif
 
+
+LOCAL_CHECKMAKE := $(shell command -v checkmake 2>/dev/null)
+
+ifneq ($(LOCAL_CHECKMAKE), )
+CHECKMAKE  := $(LOCAL_CHECKMAKE)
+else
 CHECKMAKE=go run github.com/checkmake/checkmake/cmd/checkmake@latest
+endif
 
 include cli/Makefile
 
@@ -81,11 +88,16 @@ shellcheck: shellcheck-cli ## lint shell scripts
 	shellcheck --severity=warning --format=gcc --shell=bash  $(shell find .  -type f -name '*.sh') 
 
 .PHONY: check
-check: checkmake shellcheck  ## perform checks and linting
+check: lint  ## perform checks (linting)
 
-.PHONY: makeckmake
-checkmake: ## lint the Makefile with checkmake.
+.PHONY: lint.make
+lint.make: ## lint the Makefile with checkmake.
+	@echo "Checking the Makefile...."
 	@$(CHECKMAKE) Makefile
+	@echo "The Makefile is OK"
+
+.PHONY: lint
+lint: lint.make shellcheck
 
 .PHONY: clean
 
