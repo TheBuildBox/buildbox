@@ -27,6 +27,18 @@ check.container.runtime:
 	$(if $(shell $(CONTAINER_CMD) version >/dev/null 2>&1 && echo available),,$(error no usable container runtime found. Install docker or podman, or set CONTAINER_CMD to a working command.))
 
 
+
+
+LOCAL_SHELLCHECK := $(shell command -v shellcheck 2>/dev/null)
+
+ifneq ($(LOCAL_SHELLCHECK), )
+SHELLCHECK := $(LOCAL_SHELLCHECK)
+SHELLCHECK_DEPS :=
+else
+SHELLCHECK :=$(CONTAINER_CMD) run --rm -i -v "$(CURDIR):/mnt:Z" docker.io/koalaman/shellcheck:v0.11.0
+SHELLCHECK_DEPS :=check.container.runtime
+endif
+
 LOCAL_CHECKMAKE := $(shell command -v checkmake 2>/dev/null)
 
 ifneq ($(LOCAL_CHECKMAKE), )
@@ -87,10 +99,11 @@ install-cli: $(INSTALL_PATH) ## install the builbo cli.
 	test: check ## perform tests (checks/linting).
 
 
-.PHONY: shellcheck
-shellcheck: shellcheck-cli ## lint shell scripts
-
-	shellcheck --severity=warning --format=gcc --shell=bash  $(shell find .  -type f -name '*.sh') 
+.PHONY: lint.shell
+lint.shell: $(SHELLCHECK_DEPS) lint.shell.cli ## lint shell scripts
+	@echo "linting shell scripts..."
+	@$(SHELLCHECK) --severity=warning --format=gcc --shell=bash $(shell find .  -type f -name '*.sh')
+	@echo "All shell scripts are good."
 
 .PHONY: check
 check: lint  ## perform checks (linting)
@@ -102,7 +115,7 @@ lint.make: ## lint the Makefile with checkmake.
 	@echo "The Makefile is OK"
 
 .PHONY: lint
-lint: lint.make shellcheck
+lint: lint.make lint.shell
 
 .PHONY: clean
 
