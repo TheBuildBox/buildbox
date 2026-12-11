@@ -31,5 +31,5 @@ jobs:
       with:
         go-version: 'stable'
       id: go
-      - name: Run CheckMake
-        run: make checkmake
+      - name: lint the Makefile
+        run: makent.make 

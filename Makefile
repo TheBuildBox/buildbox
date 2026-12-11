@@ -47,6 +47,15 @@ else
 CHECKMAKE=go run github.com/checkmake/checkmake/cmd/checkmake@latest
 endif
 
+LOCAL_ACTIONLINT := $(shell command -v actionlint 2>/dev/null)
+
+ifneq ($(LOCAL_ACTIONLINT), )
+ACTIONLINT := $(LOCAL_ACTIONLINT)
+else
+	ACTIONLINT := go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12¬
+endif
+
+
 include cli/Makefile
 
 #Options:
@@ -114,8 +123,16 @@ lint.make: ## lint the Makefile with checkmake.
 	@$(CHECKMAKE) Makefile
 	@echo "The Makefile is OK"
 
+.PHONY: lint.workflows
+lint.workflows: ## lint the GitHub workflow files
+	@echo "linting GitHub workflows..."
+	@$(ACTIONLINT) -color
+	@echo "workflows are good."
+
 .PHONY: lint
-lint: lint.make lint.shell
+lint: lint.make lint.shell lint.workflows
+
+
 
 .PHONY: clean
 
