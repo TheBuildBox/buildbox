@@ -20,6 +20,9 @@ $(INSTALL_PATH): $(CLI_BIN)
 install: $(INSTALL_PATH)
 
 
-.PHONY: shellcheck-cli
-shellcheck-cli: ## lint shell scripts
-	shellcheck --severity=warning --format=gcc --shell=bash $(CLI_BIN)
+.PHONY: lint.shell.cli
+lint.shell.cli: ## lint shell scripts
+	@echo "linting cli script..."
+	@$(SHELLCHECK) --severity=warning --format=gcc --shell=bash $(CLI_BIN)
+	@echo "cli script is good."
+
