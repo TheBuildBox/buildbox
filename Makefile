@@ -22,6 +22,11 @@ endif
 endif
 
 
+.PHONY: check.container.runtime
+check.container.runtime:
+	$(if $(shell $(CONTAINER_CMD) version >/dev/null 2>&1 && echo available),,$(error no usable container runtime found. Install docker or podman, or set CONTAINER_CMD to a working command.))
+
+
 LOCAL_CHECKMAKE := $(shell command -v checkmake 2>/dev/null)
 
 ifneq ($(LOCAL_CHECKMAKE), )
@@ -64,12 +69,12 @@ vars2: ## print values of some variables (part 2)
 	@echo IMG: $(IMG)
 
 .PHONY: image-build
-image-build: ## build a container image.
+image-build: check.container.runtime ## build a container image.
 	$(CONTAINER_CMD) build --no-cache --progress=plain -t $(IMG) --build-arg BUILD_LANG=$(IMAGE_LANG) --build-arg INSTALL_SCRIPT=install-packages_$(IMAGE_OS)_$(IMAGE_LANG).sh --build-arg VERIFY_SCRIPT=verify-install_$(IMAGE_LANG).sh  -f Containerfile.$(IMAGE_OS) .
 
 
-.PHONY: image-push 
-image-push: ## push a container image to the registry.
+.PHONY: image-push
+image-push: check.container.runtime ## push a container image to the registry.
 	$(CONTAINER_CMD) push $(IMG) 
 
 
