@@ -11,34 +11,10 @@ NSTALL_DIR ?= /usr/local/bin
 
 IMG  ?= $(IMAGE_REGISTRY)/$(REGISTRY_NAMESPACE)/$(IMAGE_NAME):$(IMAGE_TAG)
 
-# detect whether to use docker or podman as container command.
-ifeq ($(origin CONTAINER_CMD),undefined)
-# try podman first
-CONTAINER_CMD=$(shell podman version >/dev/null 2>&1 && echo podman)
-ifeq ($(CONTAINER_CMD),)
-#try docker if podman is not available
-CONTAINER_CMD=$(shell docker version >/dev/null 2>&1 && echo docker)
-endif
-endif
+include make/container.mk
+include make/shellcheck.mk
 
 .DEFAULT_GOAL := all
-
-.PHONY: check.container.runtime
-check.container.runtime:
-	$(if $(shell $(CONTAINER_CMD) version >/dev/null 2>&1 && echo available),,$(error no usable container runtime found. Install docker or podman, or set CONTAINER_CMD to a working command.))
-
-
-
-
-LOCAL_SHELLCHECK := $(shell command -v shellcheck 2>/dev/null)
-
-ifneq ($(LOCAL_SHELLCHECK), )
-SHELLCHECK := $(LOCAL_SHELLCHECK)
-SHELLCHECK_DEPS :=
-else
-SHELLCHECK :=$(CONTAINER_CMD) run --rm -i -v "$(CURDIR):/mnt:Z" docker.io/koalaman/shellcheck:v0.11.0
-SHELLCHECK_DEPS :=check.container.runtime
-endif
 
 LOCAL_CHECKMAKE := $(shell command -v checkmake 2>/dev/null)
 
