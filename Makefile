@@ -21,6 +21,7 @@ CONTAINER_CMD=$(shell docker version >/dev/null 2>&1 && echo docker)
 endif
 endif
 
+.DEFAULT_GOAL := all
 
 .PHONY: check.container.runtime
 check.container.runtime:
@@ -71,7 +72,6 @@ export HELPTEXT_OPTIONS
 
 
 .PHONY: all
-
 all: help ## default target (invokes help)
 
 .PHONY: vars
