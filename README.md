@@ -109,10 +109,12 @@ are available on quay:
 * [debian-c](https://quay.io/repository/buildbox/buildbox/debian-c).
 * [ubuntu-c](https://quay.io/repository/madam/buildbox/ubuntu-c).
 * [suse-c](https://quay.io/repository/madam/buildbox/suse-c).
+* [arch-c](https://quay.io/repository/madam/buildbox/arch-c).
 * [fedora-latex](https://quay.io/repository/buildbox/buildbox/fedora-latex).
 * [debian-latex](https://quay.io/repository/buildbox/buildbox/debian-latex).
 * [ubuntu-latex](https://quay.io/repository/buildbox/buildbox/ubuntu-latex).
 * [suse-latex](https://quay.io/repository/buildbox/buildbox/suse-latex).
+* [arch-latex](https://quay.io/repository/buildbox/buildbox/arch-latex).
 
 ## builbo cli
 
