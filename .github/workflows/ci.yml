@@ -66,7 +66,7 @@ jobs:
           sudo make install-cli
       - name: run self-check
         run: |
-           builbo -l c -o fedora -d shellcheck,golang -b -s "make check"
+           builbo -l c -o fedora -d shellcheck,golang,markdownlint-cli2 -b -s "make check"
 
 
 
