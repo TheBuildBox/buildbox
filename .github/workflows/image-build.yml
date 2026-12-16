@@ -25,6 +25,7 @@ permissions:
 jobs:
   ImageBuild:
     strategy:
+      fail-fast: false
       matrix:
         os: [fedora, suse, debian, ubuntu, rocky, arch]
         lang: [c,latex]
