@@ -7,7 +7,7 @@
 
 This project provides cli tooling (`builbo`)to build and possibly package
 software projects in containers
-using pre-created or custom-builtspecialized container images.
+using pre-created or custom-built specialized container images.
 
 It additionally provides meachanisms to create custom images.
 
@@ -119,7 +119,7 @@ are available on quay:
 ## builbo cli
 
 Apart from tooling to create container images, the project provides a cli tool
-`builbo` tofacilitate building software projects in the buildbox containers.
+`builbo` to facilitate building software projects in the buildbox containers.
 
 **example workflow for building:**
 
