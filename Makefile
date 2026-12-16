@@ -10,6 +10,7 @@ IMAGE_NAME ?= buildbox/$(IMAGE_OS)-$(IMAGE_LANG)
 NSTALL_DIR ?= /usr/local/bin
 
 
+MARKDOWNLINT_IMAGE_VERSION := v0.22.0
 CHECKMAKE_VERSION := v0.3.2
 ACTIONLINT_VERSION := v1.7.12
 
@@ -21,6 +22,15 @@ include make/container.mk
 include make/shellcheck.mk
 
 .DEFAULT_GOAL := all
+
+
+LOCAL_MARKDOWNLINT := $(shell command -v markdownlint-cli2 2>/dev/null)
+ifneq ($(LOCAL_MARKDOWNLINT),)
+MARKDOWNLINT := $(LOCAL_MARKDOWNLINT)
+else
+MARKDOWNLINT := $(CONTAINER_CMD) run --rm $(if $(filter podman,$(notdir $(CONTAINER_CMD))),--userns=keep-id) -v "$$PWD:/workdir:Z" --user $$(id -u):$$(id -g) --workdir /workdir davidanson/markdownlint-cli2:$(MARKDOWNLINT_IMAGE_VERSION)
+MARKDOWNLINT_REQUIREMENTS := check.container.runtime
+endif
 
 LOCAL_CHECKMAKE := $(shell command -v checkmake 2>/dev/null)
 
@@ -112,8 +122,18 @@ lint.workflows: ## lint the GitHub workflow files
 	@echo "workflows are good."
 
 .PHONY: lint
-lint: lint.make lint.shell lint.workflows
+lint: lint.make lint.shell lint.workflows lint.markdown
 
+
+.PHONY: lint.markdown
+lint.markdown: $(MARKDOWNLINT_REQUIREMENTS)
+	@echo "linting markdown files..."
+	@$(MARKDOWNLINT) --verbose "**/**.md"
+	@echo "all markdown files are good."
+
+.PHONY: fix.markdown
+fix.markdown: $(MARKDOWNLINT_REQUIREMENTS)
+	@$(MARKDOWNLINT) --verbose --fix "**/**.md"
 
 
 .PHONY: clean
