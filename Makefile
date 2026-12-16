@@ -11,6 +11,7 @@ NSTALL_DIR ?= /usr/local/bin
 
 
 CHECKMAKE_VERSION := v0.3.2
+ACTIONLINT_VERSION := v1.7.12
 
 
 
@@ -34,7 +35,7 @@ LOCAL_ACTIONLINT := $(shell command -v actionlint 2>/dev/null)
 ifneq ($(LOCAL_ACTIONLINT), )
 ACTIONLINT := $(LOCAL_ACTIONLINT)
 else
-	ACTIONLINT := go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+	ACTIONLINT := go run github.com/rhysd/actionlint/cmd/actionlint@$(ACTIONLINT_VERSION)
 endif
 
 
