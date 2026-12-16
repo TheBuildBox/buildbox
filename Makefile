@@ -9,6 +9,11 @@ IMAGE_LANG ?= c
 IMAGE_NAME ?= buildbox/$(IMAGE_OS)-$(IMAGE_LANG)
 NSTALL_DIR ?= /usr/local/bin
 
+
+CHECKMAKE_VERSION := v0.3.2
+
+
+
 IMG  ?= $(IMAGE_REGISTRY)/$(REGISTRY_NAMESPACE)/$(IMAGE_NAME):$(IMAGE_TAG)
 
 include make/container.mk
@@ -21,7 +26,7 @@ LOCAL_CHECKMAKE := $(shell command -v checkmake 2>/dev/null)
 ifneq ($(LOCAL_CHECKMAKE), )
 CHECKMAKE  := $(LOCAL_CHECKMAKE)
 else
-CHECKMAKE=go run github.com/checkmake/checkmake/cmd/checkmake@latest
+CHECKMAKE=go run github.com/checkmake/checkmake/cmd/checkmake@$(CHECKMAKE_VERSION)
 endif
 
 LOCAL_ACTIONLINT := $(shell command -v actionlint 2>/dev/null)
