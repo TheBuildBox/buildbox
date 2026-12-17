@@ -29,6 +29,8 @@
 	texlive-cm-super && \
 	dnf clean all && \
 	echo "DONE dnf install and clean. now syncing." && \
+
+	dnf -y install "https://kojipkgs.fedoraproject.org//packages/wiki2beamer/0.10.0/9.fc38/noarch/wiki2beamer-0.10.0-9.fc38.noarch.rpm" && \
 	sync
 
 	RC=$?
