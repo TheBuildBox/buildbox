@@ -260,7 +260,7 @@ suse)
     PKG_CMD="zypper install -y"
     ;;
 arch)
-    PKG_CMD="pacman -S --noconfirm --needed."
+    PKG_CMD="pacman -S --noconfirm --needed"
     ;;
 esac
 
