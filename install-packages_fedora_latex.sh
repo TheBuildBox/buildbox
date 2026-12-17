@@ -2,6 +2,9 @@
 		set -euo pipefail
 
 
+# Install packages:
+# Note: this uses the legacy fedora 38 RPM for wiki2beamer.
+
 	dnf --refresh upgrade -y && \
 	dnf group install -y development-tools && \
 	dnf install -y --setopt=tsflags= \
@@ -52,7 +55,6 @@
 
 	RC=$?
 
-#wiki2beamer: use the legacy RPM (The Fedora 38 package)
 
 		if [ ${RC} -eq 0 ]; then
 				echo "SUCCESSfully installed packages."
