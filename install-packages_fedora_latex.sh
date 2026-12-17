@@ -47,7 +47,7 @@
 	texlive-amslatex-primer-doc && \
 	dnf -y install "https://kojipkgs.fedoraproject.org//packages/wiki2beamer/0.10.0/9.fc38/noarch/wiki2beamer-0.10.0-9.fc38.noarch.rpm" && \
 	dnf clean all && \
-    echo "DONE dnf install and clean. now syncing." && \
+	echo "DONE dnf install and clean. now syncing." && \
 	sync
 
 	RC=$?
@@ -58,7 +58,7 @@
 				echo "SUCCESSfully installed packages."
 		else
 				echo "ERROR installing packages."
-        fi
+		fi
 
 		exit ${RC}
 
