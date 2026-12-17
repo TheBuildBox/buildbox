@@ -24,7 +24,7 @@
 	texlive-ec \
 	texlive-cm-super && \
 	dnf clean all && \
-    echo "DONE dnf install and clean. now syncing." && \
+	echo "DONE dnf install and clean. now syncing." && \
 	sync
 
 	RC=$?
@@ -35,7 +35,7 @@
 				echo "SUCCESSfully installed packages."
 		else
 				echo "ERROR installing packages."
-        fi
+		fi
 
 		exit ${RC}
 
