@@ -2,7 +2,7 @@
 
 		set -euo pipefail
 
-		zypper  install  -y git make cmake  texlive-beamer \
+		zypper  install  -y git make cmake python313-pip texlive-beamer \
 		texlive-dvips \
 		texlive-amscls \
 		texlive-amsaddr \
@@ -22,6 +22,7 @@
 		texlive-hyperxmp \
 		texlive-fancyhdr \
 		ghostscript vim less dia && \
+		python3 -m pip install --no-cache-dir --prefix=/usr wiki2beamer && \
 		sync
 
 		RC=$?
