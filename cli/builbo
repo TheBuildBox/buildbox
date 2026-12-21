@@ -250,7 +250,7 @@ IMAGE="${REGISTRY}/${NAMESPACE}/buildbox/${OS}-${LANG}:latest"
 
 case "${OS}" in
 
-fedora)
+fedora|rocky)
     PKG_CMD="dnf install -y"
     ;;
 debian|ubuntu)
